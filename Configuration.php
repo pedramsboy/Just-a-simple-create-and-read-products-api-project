@@ -1,9 +1,11 @@
 <?php
 
 //Why ? 
-//require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
 use App\Infrastructure\Persistence\MySQLProductRepository;
+use ApplicationLayer\Services\AddProduct;
+use ApplicationLayer\Services\GetProduct;
 use DI\Container;
 use DI\ContainerBuilder;
 use Slim\Factory\AppFactory;

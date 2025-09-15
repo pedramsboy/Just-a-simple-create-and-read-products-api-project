@@ -1,13 +1,20 @@
 <?php
-namespace PresentationLayer;
+namespace App;
 
 use ApplicationLayer\Services\AddProduct;
 use ApplicationLayer\Services\GetProduct;
-use Http\Message\ResponseInterface as Response;
-use Http\Message\ServerRequestInterface as Request;
+use Slim\Psr7\Request;
+use Slim\Psr7\Response;
+
 
 class ProductController
 {
+
+    public function index(Request $request, Response $response)
+    {
+        $response->getBody()->write(json_encode(['id' => 2, 'message' => 'Product added successfully']));
+        return $response->withStatus(201)->withHeader('Content-Type', 'application/json');
+    }
     public function addProduct(Request $request, Response $response, AddProduct $addProduct): Response
     {
         $data = $request->getParsedBody();
